@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+  <h2>Dashboard</h2>
+
+  <!-- Inventory Monitoring Chart + Alert -->
+  <div class="chart-header" style="display:flex; align-items:center; margin-bottom:0.5em;">
+    <h3 style="margin:0; font-size:1.25em;">Inventory Monitoring</h3>
+    <span id="alert-icon"
+          style="display: none;
+                 margin-left: 0.5em;
+                 font-size: 1.5em;
+                 color: red;
+                 cursor: pointer;"
+          title="Stock below threshold"
+    >&#x26A0;</span>
+  </div>
+  <div style="position:relative; height:300px; width:100%; margin-bottom:2em;">
+    <canvas id="barChart"></canvas>
+  </div>
+
+  <!-- Lead Time Chart -->
+  <h3 style="font-size:1.25em; margin-bottom:0.5em;">Average Order → Shelf Lead Time</h3>
+  <div style="position:relative; height:300px; width:100%; margin-bottom:2em;">
+    <canvas id="leadTimeChart"></canvas>
+  </div>
+
+  <!-- Out-of-Stock Frequency Chart -->
+  <h3 style="font-size:1.25em; margin-bottom:0.5em;">Average Out-of-Stock Frequency (%)</h3>
+  <div style="position:relative; height:300px; width:100%; margin-bottom:2em;">
+    <canvas id="freqChart"></canvas>
+  </div>
+
+  <!-- 5S Chart -->
+  <div style="display:flex; align-items:center; margin-top:2em;">
+    <h3 style="margin:0; font-size:1.25em;">5S Compliance Score</h3>
+    <span id="comp-alert"
+          style="display:none;
+                 margin-left:0.5em;
+                 font-size:1.5em;
+                 color:red;
+                 cursor:pointer;"
+          title="Click to see which metric is low"
+    >&#x26A0;</span>
+  </div>
+  <div style="position:relative; height:350px; width:100%;">
+    <canvas id="complianceChart"></canvas>
+  </div>
+
+   <!-- KPI Cards -->
+  <div style="display:flex; gap:1em; margin:2em 0;">
+    {% set t = kpi %}
+    <div class="card" style="flex:1; padding:1em; border:1px solid #ccc; position:relative;">
+      <h4>Average Inventory Accuracy
+        <span id="kpi-inv-acc-alert" style="display:none;color:red;cursor:pointer;">&#x26A0;</span>
+      </h4>
+      <p style="font-size:2em;margin:.5em 0;">{{ t.inv_accuracy }}%</p>
+    </div>
+    <div class="card" style="flex:1; padding:1em; border:1px solid #ccc; position:relative;">
+      <h4>Average Picking Error Rate
+        <span id="kpi-pick-err-alert" style="display:none;color:red;cursor:pointer;">&#x26A0;</span>
+      </h4>
+      <p style="font-size:2em;margin:.5em 0;">{{ t.picking_error_rate }}%</p>
+    </div>
+    <div class="card" style="flex:1; padding:1em; border:1px solid #ccc; position:relative;">
+      <h4>Average PDCA Implementation Rate
+        <span id="kpi-pdca-alert" style="display:none;color:red;cursor:pointer;">&#x26A0;</span>
+      </h4>
+      <p style="font-size:2em;margin:.5em 0;">{{ t.pdca_impl_rate }}%</p>
+    </div>
+    <div class="card" style="flex:1; padding:1em; border:1px solid #ccc;">
+      <h4>Average Auto-Repl Acceptance Rate
+        <span id="kpi-auto-repl-alert"
+          style="display:none;color:red;cursor:pointer; margin-left:0.5em;">&#x26A0;
+        </span>
+      </h4>
+      <p style="font-size:2em;margin:.5em 0;">{{ t.auto_repl_acceptance_rate }}%</p>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div id="alertModal" class="modal">
+    <div class="modal-content">
+      <span id="closeModal">&times;</span>
+      <p id="alertText"></p>
+      <a href="{{ url_for('kanban') }}">Go to Kanban</a>
+    </div>
+  </div>
+
+  <!-- expose JSON data for JS -->
+  <script>
+    // skus_data must now include a `freq` property on each SKU
+    window.skus    = {{ skus_data   | tojson }};
+    window.vsm     = {{ vsm_steps   | tojson }};
+    window.compliance= {{ compliance | tojson }};
+    window.kpi = {{ kpi|tojson }};
+  </script>
+
+  <!-- Load Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Your combined chart & alert logic (including freqChart) -->
+  <script src="{{ url_for('static', filename='js/scripts.js') }}"></script>
+{% endblock %}
+

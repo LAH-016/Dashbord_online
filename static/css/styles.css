@@ -1,0 +1,179 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0; padding: 0;
+}
+
+nav {
+  background-color: #333;
+  padding: 10px;
+}
+
+nav a {
+  color: #fff;
+  margin-right: 15px;
+  text-decoration: none;
+}
+
+.container {
+  padding: 20px;
+}
+
+.flash {
+  background-color: #f8d7da;
+  color: #721c24;
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 1px solid #f5c6cb;
+  border-radius: 4px;
+}
+
+.columns {
+  overflow: hidden;
+}
+
+.column {
+  float: left;
+  width: 18%;
+  margin-right: 1%;
+  background-color: #f0f0f0;
+  padding: 10px;
+  border-radius: 4px;
+}
+
+.card {
+  background: #fff;
+  margin-bottom: 10px;
+  padding: 8px;
+  border-radius: 4px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+
+/* Modal styles */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1;
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  background-color: rgba(0,0,0,0.4);
+}
+
+.modal-content {
+  background: #fff;
+  margin: 15% auto;
+  padding: 20px;
+  width: 80%;
+  border-radius: 4px;
+}
+
+#closeModal {
+  float: right;
+  font-size: 28px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* Limit the chart area so it can’t grow infinitely */
+#barChart {
+  width: 100%;       /* allow full width */
+  height: 400px;     /* fixed height */
+  max-height: 400px; /* never taller than 400px */
+}
+
+/* Kanban columns */
+.columns {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+/* Each column */
+.column {
+  flex: 1;
+  background-color: #f0f0f0;
+  padding: 12px;
+  border-radius: 4px;
+}
+
+/* Column heading */
+.column h3 {
+  margin-top: 0;
+}
+
+/* Card style */
+.card {
+  background: #fff;
+  margin-bottom: 12px;
+  padding: 8px;
+  border-radius: 4px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+
+/* Actions inside a card */
+.card .actions a {
+  text-decoration: none;
+  margin-right: 8px;
+}
+
+/* New-card form */
+.new-card-form {
+  margin-bottom: 12px;
+}
+
+.new-card-form input {
+  width: 70px;
+  margin-right: 6px;
+}
+
+/* pulls the add-form out under the heading */
+.new-card-form {
+  margin: 16px 0;
+}
+
+.new-card-form input {
+  width: 100px;
+  margin-right: 8px;
+}
+
+/* card header */
+.card-title {
+  margin: 0 0 8px;
+  font-size: 1rem;
+}
+
+/* notes box */
+.card-notes {
+  width: 100%;
+  box-sizing: border-box;
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+  padding: 4px;
+  resize: vertical;
+}
+
+/* keep existing column/card styles in place */
+
+/*new login*/
+.auth-card {
+  max-width: 360px;
+  margin: 2em auto;
+  padding: 2em;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  border-radius: 4px;
+}
+.form-group {
+  margin-bottom: 1em;
+}
+.form-group input {
+  width: 100%;
+  padding: 0.4em;
+  box-sizing: border-box;
+}
+.auth-card h2 {
+  margin-bottom: 1em;
+  text-align: center;
+}
+.auth-card a {
+  font-size: 0.9em;
+}

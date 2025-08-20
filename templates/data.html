@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+{% block title %}Data Management{% endblock %}
+
+{% block content %}
+  <h2>Data Editor</h2>
+
+  <form method="post" action="{{ url_for('data') }}">
+    <h3>Inventory SKUs</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Code</th>
+          <th>Quantity</th>
+          <th>Threshold</th>
+          <th>Out-of-Stock Frequency (%)</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for sku in skus %}
+        <tr>
+          <td>{{ sku.code }}</td>
+          <td>
+            <input
+              type="number"
+              name="quantity-{{ sku.code }}"
+              value="{{ sku.quantity }}"
+              min="0"
+              required
+            >
+          </td>
+          <td>
+            <input
+              type="number"
+              name="threshold-{{ sku.code }}"
+              value="{{ sku.threshold }}"
+              min="0"
+              required
+            >
+          </td>
+          <td>
+            <input
+              type="number"
+              step="0.01"
+              name="freq-{{ sku.code }}"
+              value="{{ sku.stockout_freq }}"
+              min="0"
+              required
+            >
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <h3 style="margin-top:2em;">VSM Process Steps</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Step Name</th>
+          <th>Processing Time (h)</th>
+          <th>Waiting Time (h)</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for step in vsm_steps %}
+        <tr>
+          <td>{{ step.name }}</td>
+          <td>
+            <input
+              type="number"
+              step="0.01"
+              name="pt-{{ step.id }}"
+              value="{{ step.pt }}"
+              min="0"
+              required
+            >
+          </td>
+          <td>
+            <input
+              type="number"
+              step="0.01"
+              name="wt-{{ step.id }}"
+              value="{{ step.wt }}"
+              min="0"
+              required
+            >
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <h3>5S Compliance (Global)</h3>
+    <table>
+      <thead><tr>
+        <th>Sort (%)</th>
+        <th>Set in Order (%)</th>
+        <th>Shine (%)</th>
+      </tr></thead>
+      <tbody><tr>
+        <td>
+          <input type="number" step="0.1" name="avg_sort"
+                 value="{{ compliance.avg_sort }}" min="0" max="100" required>
+        </td>
+        <td>
+          <input type="number" step="0.1" name="avg_setinorder"
+                 value="{{ compliance.avg_setinorder }}" min="0" max="100" required>
+        </td>
+        <td>
+          <input type="number" step="0.1" name="avg_shine"
+                 value="{{ compliance.avg_shine }}" min="0" max="100" required>
+        </td>
+      </tr></tbody>
+    </table>
+
+    <h3 style="margin-top:2em;">Other Global KPIs</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Inventory Accuracy (%)</th>
+          <th>Picking Error Rate (%)</th>
+          <th>PDCA Implementation Rate (%)</th>
+          <th>Auto-Replenishment Acceptance Rate (%)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <input type="number" step="0.1" name="inv_accuracy"
+                   value="{{ kpi.inv_accuracy }}" min="0" max="100" required>
+          </td>
+          <td>
+            <input type="number" step="0.1" name="picking_error_rate"
+                   value="{{ kpi.picking_error_rate }}" min="0" max="100" required>
+          </td>
+          <td>
+            <input type="number" step="0.1" name="pdca_impl_rate"
+                   value="{{ kpi.pdca_impl_rate }}" min="0" max="100" required>
+          </td>
+          <td>
+            <input type="number" step="0.1" name="auto_repl_acceptance_rate"
+                   value="{{ kpi.auto_repl_acceptance_rate }}" min="0" max="100" required>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <button type="submit" style="margin-top:1em;">Save All</button>
+  </form>
+{% endblock %}

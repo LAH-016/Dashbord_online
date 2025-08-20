@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block title %}Kanban Board{% endblock %}
+{% block content %}
+  <h2>Replenishment Kanban</h2>
+
+  {# — New Replenishment form goes here, under the H2 — #}
+  <form id="newCardForm" class="new-card-form">
+    <input type="text" id="newSku" placeholder="SKU code" required>
+    <input type="number" id="newQty" placeholder="Qty" min="1" required>
+    <button type="submit">Add Replenishment</button>
+  </form>
+
+  <div class="columns">
+
+    {% set next_map = {
+      'To Replenish':   'In Progress',
+      'In Progress':    'In Transit',
+      'In Transit':     'Restocking',
+      'Restocking':     'Done'
+    } %}
+
+    {% for col in ['To Replenish','In Progress','In Transit','Restocking','Done'] %}
+      <div class="column">
+        <h3>{{ col }}</h3>
+
+        {% for card in cards if card.status == col %}
+          <div class="card">
+            {# SKU & Qty on one line #}
+            <p class="card-title">
+              <strong>SKU:</strong> {{ card.sku_code }}
+              &nbsp;&times;&nbsp;
+              <strong>QTY:</strong> {{ card.quantity }}
+            </p>
+
+            {# Notes textarea #}
+            <textarea
+              class="card-notes"
+              placeholder="Enter notes..."
+              rows="2"
+              data-card-id="{{ card.id }}"
+            >{{ card.notes or '' }}</textarea>
+
+            <div class="actions">
+              {% if col != 'Done' %}
+                <a
+                  href="{{ url_for('move_card',
+                                    card_id=card.id,
+                                    new_status=next_map[col]) }}"
+                >Next ➔</a>
+                |
+              {% endif %}
+              <a href="{{ url_for('delete_card', card_id=card.id) }}">🗑️</a>
+            </div>
+          </div>
+        {% endfor %}
+
+      </div>
+    {% endfor %}
+
+  </div>
+
+  <script>
+  // — New‐card form wiring (unchanged) —
+  document.getElementById('newCardForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const sku = document.getElementById('newSku').value.trim();
+    const qty = parseInt(document.getElementById('newQty').value, 10);
+    if (!sku || qty < 1) return alert('Enter valid SKU and quantity.');
+    try {
+      const res = await fetch('{{ url_for("api_add_card") }}', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ sku_code: sku, quantity: qty })
+      });
+      if (!res.ok) throw await res.text();
+      window.location.reload();
+    } catch (err) {
+      alert('Error adding card: ' + err);
+    }
+  });
+
+  // — Optional: save notes on blur via a new /api/cards/<id>/notes endpoint —
+  document.querySelectorAll('.card-notes').forEach(txt => {
+    txt.addEventListener('blur', async () => {
+      const id = txt.dataset.cardId;
+      const notes = txt.value;
+      try {
+        await fetch(`/api/cards/${id}/notes`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ notes })
+        });
+      } catch (err) {
+        console.error('Notes save failed', err);
+      }
+    });
+  });
+  </script>
+
+{% endblock %}
